@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 // X0 is XZR.
 // Standard convention uses X1 as LR w/X5 being a backup.
 // It also says X2 is SP.
@@ -14,8 +15,6 @@ module RegisterFile(
 );
 
     reg [31:0] regs [31:0]; //32x 32-bit Registers.
-    integer i;
-    initial for (i = 0; i < 32; i = i + 1) regs[i] = 32'b0; // Setting all registers to 0x0.
 
     assign #3 BusA = (RA == 5'd0) ? 32'b0 : regs[RA];
     assign #3 BusB = (RB == 5'd0) ? 32'b0 : regs[RB];

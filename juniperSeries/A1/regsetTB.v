@@ -2,10 +2,10 @@
 
 module tb_RegisterFile;
 
-    reg  [63:0] BusW;
+    reg  [31:0] BusW;
     reg  [4:0]  RA, RB, RW;
     reg         RegWr, Clk;
-    wire [63:0] BusA, BusB;
+    wire [31:0] BusA, BusB;
 
 
     RegisterFile dut (
@@ -14,8 +14,19 @@ module tb_RegisterFile;
         .RegWr(RegWr), .Clk(Clk)
     );
 
-    // Clock: period 20, first posedge at t=10
-    initial Clk = 0;
-    always #10 Clk = ~Clk;
+    initial begin
+        $dumpfile("signext.vcd");
+        $dumpvars(0, tb_RegisterFile);
+        RegWr = 0; RW = 0; BusW = 0; Clk = 0;
+
+        #10 Clk = 0;
+        RA = 5'b0;
+        RB = 5'b1;
+        #10 Clk = 1;
+        $display("RA = %b", BusA);
+        $display("RB = %b", BusB);
+        Clk = 0;
+
+    end
 
 endmodule
