@@ -16,10 +16,9 @@ module RegisterFile(
 
     reg [31:0] regs [31:0]; //32x 32-bit Registers.
 
-    assign #3 BusA = (RA == 5'd0) ? 32'b0 : regs[RA];
-    assign #3 BusB = (RB == 5'd0) ? 32'b0 : regs[RB];
-    // #3 Delay for simulation to prevent shoot-through.
-
+    assign BusA = (RA == 5'd0) ? 32'b0 : regs[RA];
+    assign BusB = (RB == 5'd0) ? 32'b0 : regs[RB];
+    
     always @(posedge Clk) begin
         if (RegWr && (RW != 5'd0))
             regs[RW] <= #3 BusW;
